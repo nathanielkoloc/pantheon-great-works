@@ -47,7 +47,7 @@ its slot on the page, open **Edit the Pantheon** in the footer, and use
 10. **The Internet, 1969** `[gw-heritage-internet]`
    A glowing lattice of golden lines rising from a single room of mainframe cabinets into a night sky over a painted continent, constellations of light. Painterly, symbolic, 1940s Fortune cover style.
 
-## Great works (16)
+## Great works (17)
 
 Twelve of these already have art baked in; the two marked NEW are empty.
 Re-generate any of the existing ones if you want a tighter match.
@@ -55,10 +55,10 @@ Re-generate any of the existing ones if you want a tighter match.
 - **GW—01 · Eradicate Ticks from the United States** `[gw-ticks]`
   A topographic relief map of the eastern United States rendered as a textured tapestry, with a thinning cloud of small dark insects dissolving above it into points of light. Symbolic, painterly, 1940s Fortune cover style.
 
-- **GW—02 · The American Chestnut Restoration** `[gw-chestnut]`
+- **GW—02 · Restore the American Chestnut Forest** `[gw-chestnut]`
   A single colossal American chestnut tree in full leaf, rising over Appalachian ridgelines at golden hour. Below, a small figure for scale. Painterly, romantic, autumnal palette, 1940s Fortune cover style.
 
-- **GW—03 · The Wolf Corridor** `[gw-wolf-corridor]`
+- **GW—03 · Create an Eastern Wolf Corridor** `[gw-wolf-corridor]`
   A lone wolf on a high ridge silhouetted against a streaked dusk sky in deep blues and oxblood reds. Far below, a forest stretches to a low horizon. Painterly, slightly heroic, 1940s Fortune cover style.
 
 - **GW—04 · Repopulate the Lightning Bugs** `[gw-lightning-bugs]`
@@ -73,7 +73,7 @@ Re-generate any of the existing ones if you want a tighter match.
 - **GW—07 · Expand Manhattan** `[gw-expand-manhattan]`
   An aerial cutaway of lower Manhattan with a new landmass extending southward into the harbor — drafted in the painterly style of a 1950s civic-engineering brochure. Cranes, barges, dotted parcel lines, gold sun reflecting off the water.
 
-- **GW—08 · A National Bullet Train System** `[gw-bullet-train]`
+- **GW—08 · Forge a National Bullet Train System** `[gw-bullet-train]`
   A long silver bullet train cutting across a vast painted American landscape at dusk, mountains in the distance, telegraph poles ticking past. Painterly, monumental, 1940s Fortune cover style.
 
 - **GW—09 · The Great Northern Forest Arcology** — NEW, no art yet `[gw-arcology]`
@@ -88,14 +88,17 @@ Re-generate any of the existing ones if you want a tighter match.
 - **GW—12 · Biohardening Products for Critical Built Environments** `[gw-biohardening]`
   A painterly cutaway of a hospital corridor with glowing engineered ceiling panels casting a clean violet light, air moving in invisible currents through unseen filtration. Monumental, slightly clinical, 1940s Fortune cover style.
 
-- **GW—13 · Simple Agreement for Future IP Royalties** `[gw-safir]`
+- **GW—13 · Develop Guardian-Class Models** `[gw-guardian-ai]`
+  A single oxblood-red eye, opened wide, rendered as a stylized circuit-board mandala — symmetric, geometric, watching. Surrounded by faint constellations of code. Painterly, severe, 1940s Fortune cover style.
+
+- **GW—14 · Develop a "SAFE-for-IP"** `[gw-safir]`
   A single sheet of legal paper on a dark desk, lit from above, with a brass pen and a wax seal half-finished beside it. Painterly chiaroscuro, 1940s Fortune cover style.
 
-- **GW—14 · Pandemic PPE Stockpiles** `[gw-ppe-stockpiles]`
+- **GW—15 · Stockpile PPE for the Next Pandemic** `[gw-ppe-stockpiles]`
   A single anonymous warehouse at the edge of a city at dawn, doors closed, stacks of unmarked crates seen faintly through one tall window. Painterly, restrained, deeply quiet. 1940s Fortune cover style.
 
-- **GW—15 · Install a National Service Program** `[gw-national-service]`
+- **GW—16 · Install a National Service Program** `[gw-national-service]`
   A line of young Americans of every background standing at attention in front of an enormous painted map of the United States, dawn light from the east, civilian uniforms. Painterly, hopeful, 1940s Fortune cover style.
 
-- **GW—16 · A Special Economic Zone within the United States** `[gw-special-economic-zone]`
+- **GW—17 · Create a Special Economic Zone in the USA** `[gw-special-economic-zone]`
   A vast aerial view of a planned new district at dawn — clean grids, half-built towers, a long causeway connecting it to the mainland, golden sun on the water. Painterly, optimistic, 1940s Fortune cover style.
