@@ -2269,8 +2269,8 @@
       display: flex;
       align-items: baseline;
       gap: 8px;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 5px;
+      border-bottom: none;
+      padding-bottom: 2px;
     }
     .heritage-year {
       font-family: var(--f-display);
@@ -5659,7 +5659,6 @@ function HeritageStrip() {
                   <span className="heritage-year">{h.year}</span>
                   <span className="heritage-title">{h.title}</span>
                 </div>
-                <p className="heritage-text">{h.caption}</p>
               </figcaption>
             </figure>
           ))}
