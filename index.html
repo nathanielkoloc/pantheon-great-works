@@ -2144,54 +2144,21 @@
     }
 
     .masthead-name {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-family: "Luckiest Guy", var(--f-display);
-      font-weight: 400;
-      font-size: clamp(54px, 10.6vw, 164px);
-      line-height: 0.9;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--ink);
-      -webkit-text-stroke: 0;
-      text-shadow: none;
-      transform: none;
-      padding: 0;
+      display: block;
+      width: min(100%, 940px);
+      margin: 0 auto;
+      font-size: 0;
+      line-height: 0;
     }
-    .masthead-line { display: block; white-space: nowrap; }
-
-    .shovel-burst {
-      position: absolute;
-      right: -86px;
-      top: -70px;
-      width: clamp(110px, 11vw, 160px);
-      transform: rotate(12deg);
-      animation: gw-burst-in 700ms cubic-bezier(0.2, 1.4, 0.3, 1) 300ms both;
-      pointer-events: none;
-      z-index: 2;
-    }
-    @keyframes gw-burst-in {
-      from { transform: rotate(40deg) scale(0); opacity: 0; }
-      to   { transform: rotate(12deg) scale(1); opacity: 1; }
-    }
-    .burst { width: 100%; height: auto; display: block; filter: drop-shadow(3px 3px 0 var(--ink)); }
-    .burst-text {
-      font-family: var(--f-display);
-      font-size: 22px;
-      fill: var(--yellow);
+    .decl {
+      display: block;
+      width: 100%;
+      height: auto;
+      fill: var(--ink);
       stroke: var(--ink);
-      stroke-width: 0.9px;
-      letter-spacing: 1px;
-      paint-order: stroke fill;
-    }
-    .burst-text tspan:first-child { font-size: 40px; }
-    @media (max-width: 900px) {
-      .shovel-burst { right: -30px; top: -44px; width: 96px; }
-    }
-    @media (max-width: 560px) {
-      .shovel-burst { display: none; }
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+      overflow: visible;
     }
 
     /* ── Heritage strip ─────────────────────────────────────────── */
@@ -2605,15 +2572,16 @@
     .tile-foot {
       display: flex;
       justify-content: flex-end;
-      padding-top: 6px;
+      padding: 10px 10px 4px 0;
     }
     .tile-cta {
       position: relative;
       margin: 0;
-      padding: 7px 16px 5px 18px;
-      border: 3px solid var(--ink);
-      border-radius: 999px;
-      background: linear-gradient(135deg, #FFE98F 0%, #F2B51D 48%, #D99A12 100%);
+      padding: 13px 26px 11px 28px;
+      border: none;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
       color: var(--ink);
       opacity: 1;
       font-family: var(--f-display);
@@ -2624,24 +2592,35 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 3px 3px 0 var(--ink), inset 0 0 0 2px #FFF4C8;
-      transform: rotate(-2deg);
-      transition: transform 160ms, background 160ms;
+      transform: rotate(-3deg);
+      transition: transform 160ms;
     }
-    .tile-cta::before {
-      content: "";
+    .tile-cta::before { display: none; }
+    .fund-burst {
       position: absolute;
-      inset: 4px;
-      border: 1.5px dashed rgba(20,17,15,0.55);
-      border-radius: 999px;
-      pointer-events: none;
+      left: -18px;
+      right: -18px;
+      top: -14px;
+      bottom: -14px;
+      width: calc(100% + 36px);
+      height: calc(100% + 28px);
+      z-index: 0;
+      fill: var(--gold);
+      stroke: var(--ink);
+      stroke-width: 2.4;
+      stroke-linejoin: miter;
+      filter: drop-shadow(3px 3px 0 var(--ink));
+      overflow: visible;
     }
-    .tile:hover .tile-cta {
-      background: linear-gradient(135deg, #FFF1AE 0%, #F7C948 48%, #E3A615 100%);
-      transform: rotate(0deg) scale(1.05);
-      color: var(--ink);
+    .tile-cta-text {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
+    .tile:hover .tile-cta { transform: rotate(0deg) scale(1.06); }
+    .tile:hover .fund-burst { fill: var(--yellow); }
 
     @media (max-width: 560px) {
       .tile-frame { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
@@ -2844,7 +2823,7 @@
     @media (max-width: 560px) {
       .meta-cell-label { white-space: normal; font-size: 8px; }
       .meta-cell-value { font-size: 15px; }
-      .tile-cta { font-size: 16px; padding: 6px 12px 4px 14px; }
+      .tile-cta { font-size: 16px; padding: 11px 20px 9px 22px; }
     }
 
   </style>
@@ -5575,6 +5554,26 @@ function accentFor(project) {
   return "ink";
 }
 
+const DECL_VIEWBOX = "0 0 893 230";
+const DECL_PATHS = [
+  "M162.0,104.0 L164.5,3.8 L190.5,4.0 L205.1,54.2 L221.8,4.5 L246.4,4.1 L250.3,104.8 L223.4,104.1 L221.9,40.0 L205.4,83.2 L189.9,40.5 L188.8,103.1 Z",
+  "M258.7,102.9 L288.3,4.2 L311.6,3.2 L340.7,104.5 L316.0,105.0 L308.4,83.0 L292.1,81.8 L284.8,104.4 Z M294.2,62.2 L304.9,62.9 L299.1,40.0 Z",
+  "M353.5,3.3 L377.7,3.2 L376.2,104.2 L350.2,103.6 Z M402.1,2.9 L428.6,4.0 L402.6,55.0 L375.3,53.6 Z M374.6,54.9 L402.8,54.9 L433.0,104.0 L404.8,103.2 Z",
+  "M443.3,3.2 L468.3,5.1 L468.4,103.6 L440.2,104.4 Z M443.8,3.4 L507.9,2.9 L508.1,25.7 L442.5,25.5 Z M443.1,44.1 L500.0,43.6 L501.2,63.3 L442.0,64.7 Z M440.8,81.0 L509.8,81.8 L510.7,104.3 L441.4,104.7 Z",
+  "M556.3,3.5 L581.1,2.9 L582.0,104.5 L553.1,103.1 Z M612.3,4.3 L638.0,3.7 L639.1,104.3 L612.8,104.8 Z M557.4,5.1 L587.1,4.4 L639.0,104.9 L608.6,103.4 Z",
+  "M662.0,3.0 L718.5,4.1 L727.5,14.3 L731.0,93.7 L721.1,104.6 L659.0,104.6 L649.9,93.3 L651.0,15.6 Z M677.0,81.1 L703.5,79.6 L701.8,28.1 L678.3,28.8 Z",
+  "M7.8,126.0 L77.8,125.9 L78.1,147.9 L30.8,148.3 L32.4,164.0 L77.8,165.4 L79.9,225.3 L4.5,226.3 L4.7,203.5 L53.8,204.2 L51.8,187.1 L4.4,187.5 Z",
+  "M89.3,226.7 L91.3,124.9 L118.1,126.9 L133.1,176.5 L149.9,125.7 L174.9,126.4 L176.1,226.6 L149.7,225.7 L149.8,161.0 L133.0,205.4 L116.9,161.5 L115.9,226.2 Z",
+  "M185.8,225.0 L216.9,126.6 L238.0,125.4 L267.2,226.1 L241.6,226.6 L234.1,203.5 L218.3,203.6 L211.7,225.1 Z M222.9,183.6 L231.4,183.1 L226.8,162.2 Z",
+  "M279.9,126.9 L304.3,126.1 L303.2,226.7 L278.1,225.7 Z M276.6,203.9 L345.4,204.1 L344.1,225.0 L277.6,226.1 Z",
+  "M356.3,126.4 L381.8,126.0 L380.9,225.8 L355.0,226.8 Z M354.6,204.8 L421.4,204.9 L422.3,226.3 L354.3,225.7 Z",
+  "M467.2,126.0 L492.6,125.2 L492.3,225.8 L464.7,225.5 Z M468.6,125.7 L529.7,126.9 L539.6,135.2 L540.2,180.3 L530.2,189.6 L465.7,190.3 Z M493.1,166.9 L516.1,167.6 L515.0,148.9 L493.5,148.6 Z",
+  "M552.8,125.2 L577.8,125.6 L577.8,225.8 L549.8,226.5 Z M550.4,204.3 L617.6,203.0 L617.5,226.4 L549.7,225.2 Z",
+  "M627.4,226.7 L656.2,126.5 L680.2,125.7 L709.9,225.7 L683.0,225.9 L675.0,204.2 L660.9,203.3 L652.1,226.1 Z M663.6,183.2 L673.3,184.4 L667.4,162.1 Z",
+  "M720.7,125.0 L745.8,125.1 L744.1,226.1 L717.4,225.8 Z M776.1,125.4 L801.8,126.3 L804.5,225.8 L776.8,226.4 Z M721.8,126.8 L751.8,125.5 L803.7,225.7 L771.7,225.9 Z",
+  "M816.5,126.8 L885.8,125.7 L887.1,148.1 L841.2,148.3 L840.1,164.6 L888.4,164.7 L889.7,225.4 L813.2,227.1 L813.7,203.4 L862.3,203.3 L862.6,187.1 L813.6,187.1 Z",
+];
+
 // ─────────────────────────────────────────────────────────────────────────
 // Wordmark — PANTHEON on a cream enamel plate, black letters, black border
 // ─────────────────────────────────────────────────────────────────────────
@@ -5588,25 +5587,23 @@ function Wordmark() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Starburst badge
+// Uneven golden burst behind the "Fund this work" sticker
 // ─────────────────────────────────────────────────────────────────────────
 
-function Burst({ lines }) {
+function FundBurst() {
   const pts = [];
-  for (let i = 0; i < 40; i++) {
-    const r = i % 2 ? 98 : 80;
-    const a = (Math.PI * i) / 20;
-    pts.push(`${(100 + r * Math.cos(a)).toFixed(1)},${(100 + r * Math.sin(a)).toFixed(1)}`);
+  const n = 26;
+  for (let i = 0; i < n * 2; i++) {
+    const a = (Math.PI * 2 * i) / (n * 2);
+    // deterministic unevenness: spikes of differing length and lean
+    const wob = 0.72 + 0.28 * Math.abs(Math.sin(i * 2.3 + 0.7)) + 0.12 * Math.cos(i * 5.1);
+    const rx = i % 2 ? 118 * wob : 96;
+    const ry = i % 2 ? 42 * wob : 32;
+    pts.push(`${(120 + rx * Math.cos(a)).toFixed(1)},${(45 + ry * Math.sin(a)).toFixed(1)}`);
   }
-  const lh = 24;
   return (
-    <svg className="burst" viewBox="0 0 200 200" aria-hidden="true">
-      <polygon points={pts.join(" ")} fill="var(--red)" stroke="var(--ink)" strokeWidth="4" />
-      <text x="100" y={100 - ((lines.length - 1) * lh) / 2 + 8} textAnchor="middle" className="burst-text">
-        {lines.map((l, i) => (
-          <tspan key={i} x="100" dy={i === 0 ? 0 : lh}>{l}</tspan>
-        ))}
-      </text>
+    <svg className="fund-burst" viewBox="0 0 240 90" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points={pts.join(" ")} />
     </svg>
   );
 }
@@ -5630,9 +5627,12 @@ function Masthead() {
       </div>
 
       <div className="masthead-title">
-        <h1 className="masthead-name">
-          <span className="masthead-line">Make No</span>
-          <span className="masthead-line">Small Plans</span>
+        <h1 className="masthead-name" aria-label="Make No Small Plans">
+          <svg className="decl" viewBox={DECL_VIEWBOX} role="img" aria-hidden="true">
+            {DECL_PATHS.map((d, i) => (
+              <path key={i} d={d} fillRule="nonzero" />
+            ))}
+          </svg>
         </h1>
       </div>
 
@@ -5703,13 +5703,10 @@ function HeritageStrip() {
 // Shovel-ready banner above the catalogue
 // ─────────────────────────────────────────────────────────────────────────
 
-function ShovelBanner({ count }) {
+function ShovelBanner() {
   return (
     <div className="shovel">
       <div className="shovel-banner">
-        <div className="shovel-burst">
-          <Burst lines={[String(count), "Great Works", "Inside!"]} />
-        </div>
         <h2 className="shovel-title">
           <span>Shovel-Ready Great Works</span>
           <span>for Daring Patrons</span>
@@ -5872,14 +5869,17 @@ function Tile({ project, onOpen }) {
           </div>
           {project.govShare != null && (
             <div className="tile-gov">
-              Assumes <strong>{project.govShare}% public money</strong> on a {project.budget} programme.
+              Assumes <strong>{project.govShare}% public money</strong> on a {project.budget} program budget.
             </div>
           )}
 
           <div className="tile-foot">
             <div className="tile-cta">
-              <span>Fund this work</span>
-              <span className="cta-arrow">→</span>
+              <FundBurst />
+              <span className="tile-cta-text">
+                <span>Fund this work</span>
+                <span className="cta-arrow">→</span>
+              </span>
             </div>
           </div>
         </div>
@@ -5964,7 +5964,7 @@ function Modal({ project, onClose }) {
                 <div className="stat-value">{project.privateAsk || project.budget}</div>
               </div>
               <div className="modal-stat">
-                <div className="stat-label">Total Programme</div>
+                <div className="stat-label">Program Budget</div>
                 <div className="stat-value">{project.budget}</div>
               </div>
               <div className="modal-stat">
@@ -6008,7 +6008,7 @@ function Modal({ project, onClose }) {
                     <div className="scoping-price">{project.scoping}</div>
                     <div className="scoping-explain">
                       The first check. It buys the charter, the team, and the plan
-                      that unlocks the full programme.
+                      that unlocks the full program.
                     </div>
                   </div>
                 </div>
@@ -6022,7 +6022,7 @@ function Modal({ project, onClose }) {
                         <small>Public</small>
                       </div>
                       <div className="gov-explain">
-                        <strong>{project.budget} total programme · {project.privateAsk} private.</strong>{" "}
+                        <strong>{project.budget} program budget · {project.privateAsk} private.</strong>{" "}
                         {project.govNote}
                       </div>
                     </div>
@@ -6453,7 +6453,7 @@ function App() {
         )}
 
         {activePage === "catalogue" && <HeritageStrip />}
-        {activePage === "catalogue" && <ShovelBanner count={projects.length} />}
+        {activePage === "catalogue" && <ShovelBanner />}
 
         {activePage === "catalogue" && (
           <CataloguePage
