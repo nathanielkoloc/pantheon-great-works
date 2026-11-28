@@ -2182,7 +2182,7 @@
       border: 3px solid var(--ink);
       padding: 13px 28px 10px;
       box-shadow: 7px 7px 0 var(--ink);
-      transform: rotate(-1.2deg);
+      transform: none;
       max-width: 100%;
     }
 
@@ -5577,7 +5577,7 @@ function FundBurst() {
   for (let i = 0; i < n * 2; i++) {
     const a = (Math.PI * 2 * i) / (n * 2);
     // deterministic unevenness: spikes of differing length and lean
-    const wob = 0.72 + 0.28 * Math.abs(Math.sin(i * 2.3 + 0.7)) + 0.12 * Math.cos(i * 5.1);
+    const wob = 0.93 + 0.07 * Math.abs(Math.sin(i * 2.3 + 0.7));
     const rx = i % 2 ? 118 * wob : 96;
     const ry = i % 2 ? 42 * wob : 32;
     pts.push(`${(120 + rx * Math.cos(a)).toFixed(1)},${(45 + ry * Math.sin(a)).toFixed(1)}`);
