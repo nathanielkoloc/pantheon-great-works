@@ -6,7 +6,7 @@
   <title>Pantheon — Make No Small Plans</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Luckiest+Guy&family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Archivo+Black&family=Bebas+Neue&family=Zilla+Slab:wght@300;400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Playfair+Display:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Bangers&family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Archivo+Black&family=Bebas+Neue&family=Zilla+Slab:wght@300;400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Playfair+Display:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     /* ─────────────────────────────────────────────────────────────────
        Palette — switched via [data-palette] on <html>
@@ -2047,7 +2047,7 @@
       --accent: var(--red);
 
       --f-display: "Bangers", "Impact", sans-serif;
-      --f-poster:  "Anton", "Oswald", "Impact", sans-serif;
+      --f-poster:  "Cinzel", Georgia, serif;
       --f-head:    "Alfa Slab One", "Rockwell", serif;
       --f-cap:     "Oswald", "Helvetica Neue", sans-serif;
       --f-body:    "Zilla Slab", Georgia, serif;
@@ -2144,22 +2144,23 @@
     }
 
     .masthead-name {
-      display: block;
-      width: min(100%, 940px);
-      margin: 0 auto;
-      font-size: 0;
-      line-height: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(42px, 9.2vw, 138px);
+      line-height: 0.98;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      -webkit-text-stroke: 0;
+      text-shadow: none;
+      transform: none;
+      padding: 0;
     }
-    .decl {
-      display: block;
-      width: 100%;
-      height: auto;
-      fill: var(--ink);
-      stroke: var(--ink);
-      stroke-width: 1.6;
-      stroke-linejoin: round;
-      overflow: visible;
-    }
+    .masthead-line { display: block; white-space: nowrap; }
 
     /* ── Heritage strip ─────────────────────────────────────────── */
     .heritage {
@@ -5554,26 +5555,6 @@ function accentFor(project) {
   return "ink";
 }
 
-const DECL_VIEWBOX = "0 0 893 230";
-const DECL_PATHS = [
-  "M162.0,104.0 L164.5,3.8 L190.5,4.0 L205.1,54.2 L221.8,4.5 L246.4,4.1 L250.3,104.8 L223.4,104.1 L221.9,40.0 L205.4,83.2 L189.9,40.5 L188.8,103.1 Z",
-  "M258.7,102.9 L288.3,4.2 L311.6,3.2 L340.7,104.5 L316.0,105.0 L308.4,83.0 L292.1,81.8 L284.8,104.4 Z M294.2,62.2 L304.9,62.9 L299.1,40.0 Z",
-  "M353.5,3.3 L377.7,3.2 L376.2,104.2 L350.2,103.6 Z M402.1,2.9 L428.6,4.0 L402.6,55.0 L375.3,53.6 Z M374.6,54.9 L402.8,54.9 L433.0,104.0 L404.8,103.2 Z",
-  "M443.3,3.2 L468.3,5.1 L468.4,103.6 L440.2,104.4 Z M443.8,3.4 L507.9,2.9 L508.1,25.7 L442.5,25.5 Z M443.1,44.1 L500.0,43.6 L501.2,63.3 L442.0,64.7 Z M440.8,81.0 L509.8,81.8 L510.7,104.3 L441.4,104.7 Z",
-  "M556.3,3.5 L581.1,2.9 L582.0,104.5 L553.1,103.1 Z M612.3,4.3 L638.0,3.7 L639.1,104.3 L612.8,104.8 Z M557.4,5.1 L587.1,4.4 L639.0,104.9 L608.6,103.4 Z",
-  "M662.0,3.0 L718.5,4.1 L727.5,14.3 L731.0,93.7 L721.1,104.6 L659.0,104.6 L649.9,93.3 L651.0,15.6 Z M677.0,81.1 L703.5,79.6 L701.8,28.1 L678.3,28.8 Z",
-  "M7.8,126.0 L77.8,125.9 L78.1,147.9 L30.8,148.3 L32.4,164.0 L77.8,165.4 L79.9,225.3 L4.5,226.3 L4.7,203.5 L53.8,204.2 L51.8,187.1 L4.4,187.5 Z",
-  "M89.3,226.7 L91.3,124.9 L118.1,126.9 L133.1,176.5 L149.9,125.7 L174.9,126.4 L176.1,226.6 L149.7,225.7 L149.8,161.0 L133.0,205.4 L116.9,161.5 L115.9,226.2 Z",
-  "M185.8,225.0 L216.9,126.6 L238.0,125.4 L267.2,226.1 L241.6,226.6 L234.1,203.5 L218.3,203.6 L211.7,225.1 Z M222.9,183.6 L231.4,183.1 L226.8,162.2 Z",
-  "M279.9,126.9 L304.3,126.1 L303.2,226.7 L278.1,225.7 Z M276.6,203.9 L345.4,204.1 L344.1,225.0 L277.6,226.1 Z",
-  "M356.3,126.4 L381.8,126.0 L380.9,225.8 L355.0,226.8 Z M354.6,204.8 L421.4,204.9 L422.3,226.3 L354.3,225.7 Z",
-  "M467.2,126.0 L492.6,125.2 L492.3,225.8 L464.7,225.5 Z M468.6,125.7 L529.7,126.9 L539.6,135.2 L540.2,180.3 L530.2,189.6 L465.7,190.3 Z M493.1,166.9 L516.1,167.6 L515.0,148.9 L493.5,148.6 Z",
-  "M552.8,125.2 L577.8,125.6 L577.8,225.8 L549.8,226.5 Z M550.4,204.3 L617.6,203.0 L617.5,226.4 L549.7,225.2 Z",
-  "M627.4,226.7 L656.2,126.5 L680.2,125.7 L709.9,225.7 L683.0,225.9 L675.0,204.2 L660.9,203.3 L652.1,226.1 Z M663.6,183.2 L673.3,184.4 L667.4,162.1 Z",
-  "M720.7,125.0 L745.8,125.1 L744.1,226.1 L717.4,225.8 Z M776.1,125.4 L801.8,126.3 L804.5,225.8 L776.8,226.4 Z M721.8,126.8 L751.8,125.5 L803.7,225.7 L771.7,225.9 Z",
-  "M816.5,126.8 L885.8,125.7 L887.1,148.1 L841.2,148.3 L840.1,164.6 L888.4,164.7 L889.7,225.4 L813.2,227.1 L813.7,203.4 L862.3,203.3 L862.6,187.1 L813.6,187.1 Z",
-];
-
 // ─────────────────────────────────────────────────────────────────────────
 // Wordmark — PANTHEON on a cream enamel plate, black letters, black border
 // ─────────────────────────────────────────────────────────────────────────
@@ -5627,12 +5608,9 @@ function Masthead() {
       </div>
 
       <div className="masthead-title">
-        <h1 className="masthead-name" aria-label="Make No Small Plans">
-          <svg className="decl" viewBox={DECL_VIEWBOX} role="img" aria-hidden="true">
-            {DECL_PATHS.map((d, i) => (
-              <path key={i} d={d} fillRule="nonzero" />
-            ))}
-          </svg>
+        <h1 className="masthead-name">
+          <span className="masthead-line">Make No</span>
+          <span className="masthead-line">Small Plans</span>
         </h1>
       </div>
 
