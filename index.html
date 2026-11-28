@@ -6,7 +6,7 @@
   <title>Pantheon — Make No Small Plans</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Archivo+Black&family=Bebas+Neue&family=Zilla+Slab:wght@300;400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Playfair+Display:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Archivo+Black&family=Bebas+Neue&family=Zilla+Slab:wght@300;400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Playfair+Display:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     /* ─────────────────────────────────────────────────────────────────
        Palette — switched via [data-palette] on <html>
@@ -2047,6 +2047,7 @@
       --accent: var(--red);
 
       --f-display: "Bangers", "Impact", sans-serif;
+      --f-poster:  "Anton", "Oswald", "Impact", sans-serif;
       --f-head:    "Alfa Slab One", "Rockwell", serif;
       --f-cap:     "Oswald", "Helvetica Neue", sans-serif;
       --f-body:    "Zilla Slab", Georgia, serif;
@@ -2063,10 +2064,10 @@
 
     /* Caption-face everywhere the mono eyebrow used to be */
     .masthead-meta, .filter-label, .filter-chip, .chip-count, .grid-eyebrow-text,
-    .tile-cat-strip, .meta-cell-label, .tile-cta, .foot-contact, .foot-meta,
+    .tile-cat-strip, .meta-cell-label, .foot-contact, .foot-meta,
     .modal-close, .modal-eyebrow, .stat-label, .modal-tab, .scoping-eyebrow,
     .field-label, .inquire-submit, .inquire-fineprint, .confirmation-close,
-    .suggest-handle, .suggest-panel-eyebrow, .suggest-panel-close, .admin-link,
+    .suggest-panel-eyebrow, .admin-link,
     .modal-image-caption, .prompt-label, .prompt-copy, .toggle-btn {
       font-family: var(--f-cap);
     }
@@ -2094,47 +2095,50 @@
       color: var(--ink);
       border-bottom: 1.5px solid var(--ink);
       gap: 10px 16px;
+      flex-wrap: nowrap;
     }
-    .masthead-meta .meta-block { flex: 1 1 0; min-width: 0; white-space: nowrap; }
-    .masthead-meta .meta-price { text-align: right; color: var(--red); }
-
-    .page-toggle {
-      margin: 0;
-      padding: 0;
-      border: none;
-      flex: 0 0 auto;
-      order: 0;
-    }
-    .toggle-btn {
-      padding: 7px 16px;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      border: 2px solid var(--ink);
-      background: var(--paper-white);
-      margin-right: -2px;
-    }
-    .toggle-btn.is-active {
-      background: var(--ink);
-      color: var(--gold);
+    .masthead-meta .meta-block { white-space: nowrap; }
+    .masthead-meta .meta-price { color: var(--red); }
+    @media (max-width: 700px) {
+      .masthead-meta { font-size: 10px; letter-spacing: 0.14em; }
     }
 
+    /* Wordmark plate */
     .masthead-pin {
       display: flex;
       justify-content: center;
-      padding: calc(30px * var(--d-pad)) 0 calc(6px * var(--d-pad));
+      padding: calc(34px * var(--d-pad)) 0 calc(10px * var(--d-pad));
     }
-    .pin-logo {
-      width: clamp(150px, 17vw, 215px);
-      height: auto;
+    .wordmark {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(180deg, #FFFCF1 0%, #F7EDD3 100%);
+      border: 4px solid var(--ink);
+      padding: 11px 30px 8px 32px;
+      box-shadow:
+        inset 0 0 0 3px var(--paper-white),
+        inset 0 0 0 4.5px var(--ink),
+        6px 6px 0 var(--ink);
+    }
+    .wordmark::after {
+      /* enamel gloss */
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 7px;
+      height: 38%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+    .wordmark-text {
       display: block;
-      filter: drop-shadow(0 1px 0 rgba(255,255,255,0.4));
-    }
-    .pin-text {
       font-family: var(--f-head);
-      font-size: 41px;
-      letter-spacing: 1px;
-      paint-order: stroke fill;
+      font-size: clamp(28px, 4vw, 54px);
+      line-height: 1;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em; /* optical centre with the tracking */
+      color: var(--ink);
     }
 
     .masthead-title {
@@ -2143,54 +2147,72 @@
       flex-direction: column;
       align-items: center;
       gap: 0;
-      padding: calc(6px * var(--d-pad)) 0 0;
+      padding: calc(10px * var(--d-pad)) 0 0;
     }
 
+    /* The declaration */
     .masthead-name {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-family: var(--f-display);
+      font-family: var(--f-poster);
       font-weight: 400;
-      font-size: clamp(64px, 11.5vw, 168px);
-      line-height: 0.86;
-      letter-spacing: 0.035em;
+      font-size: clamp(60px, 13.5vw, 200px);
+      line-height: 0.84;
+      letter-spacing: 0.012em;
       text-transform: uppercase;
       color: var(--gold);
-      -webkit-text-stroke: 2.5px var(--ink);
+      -webkit-text-stroke: 3px var(--ink);
       paint-order: stroke fill;
-      text-shadow:
-        3px 3px 0 var(--ink),
-        6px 6px 0 var(--ink),
-        9px 9px 0 var(--red),
-        10px 10px 0 var(--ink);
-      transform: rotate(-1.4deg);
-      padding: 0 0.1em 0.08em;
+      text-shadow: 7px 7px 0 var(--ink);
+      transform: none;
+      padding: 0.04em 0.06em 0.1em;
     }
     .masthead-line { display: block; white-space: nowrap; }
     @media (max-width: 700px) {
       .masthead-name {
-        -webkit-text-stroke: 1.6px var(--ink);
-        text-shadow: 2px 2px 0 var(--ink), 4px 4px 0 var(--ink), 6px 6px 0 var(--red), 7px 7px 0 var(--ink);
+        -webkit-text-stroke: 2px var(--ink);
+        text-shadow: 4px 4px 0 var(--ink);
       }
     }
 
-    .masthead-byline {
+    /* red rule under the declaration, like a poster underscore */
+    .masthead-title::after {
+      content: "";
+      display: block;
+      width: min(520px, 70%);
+      height: 10px;
+      background: var(--red);
+      border: 3px solid var(--ink);
+      margin-top: calc(18px * var(--d-pad));
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .masthead-stamp-row {
       text-align: center;
+      padding: calc(22px * var(--d-pad)) 0 calc(26px * var(--d-pad));
+    }
+    .masthead-stamp {
+      display: inline-block;
       font-family: var(--f-cap);
-      font-weight: 500;
-      font-size: 12px;
-      letter-spacing: 0.28em;
+      font-weight: 700;
+      font-size: clamp(13px, 1.4vw, 19px);
+      letter-spacing: 0.32em;
       text-transform: uppercase;
-      color: var(--ink-soft);
-      padding: calc(14px * var(--d-pad)) 0 calc(22px * var(--d-pad));
+      color: var(--red);
+      border: 3px solid var(--red);
+      padding: 7px 18px 5px 22px;
+      transform: rotate(-2deg);
+      box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3.5px var(--red);
+      mix-blend-mode: multiply;
+      opacity: 0.92;
     }
 
     .masthead-burst {
       position: absolute;
       right: clamp(-10px, 2vw, 40px);
-      top: -38px;
+      top: -46px;
       width: clamp(96px, 11vw, 160px);
       transform: rotate(12deg);
       animation: gw-burst-in 700ms cubic-bezier(0.2, 1.4, 0.3, 1) 200ms both;
@@ -2212,7 +2234,7 @@
     }
     .burst-text tspan:first-child { font-size: 40px; }
     @media (max-width: 900px) {
-      .masthead-burst { top: -30px; right: -4px; }
+      .masthead-burst { top: -34px; right: -4px; }
     }
     @media (max-width: 560px) {
       .masthead-burst { display: none; }
@@ -2220,36 +2242,31 @@
 
     /* ── Heritage strip ─────────────────────────────────────────── */
     .heritage {
-      padding-top: calc(34px * var(--d-pad));
+      padding-top: calc(38px * var(--d-pad));
     }
-    .heritage-head-wrap { text-align: center; max-width: 900px; margin: 0 auto; padding: 0 16px; }
-    .heritage-eyebrow {
+    .heritage-head-wrap { text-align: center; max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+    .heritage-sticker {
       display: inline-block;
       font-family: var(--f-cap);
-      font-weight: 600;
-      font-size: 12px;
-      letter-spacing: 0.3em;
+      font-weight: 700;
+      font-size: clamp(19px, 2.7vw, 37px);
+      line-height: 1.15;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--paper-white);
       background: var(--blue);
-      border: 2px solid var(--ink);
-      padding: 5px 14px 4px;
-      box-shadow: 3px 3px 0 var(--ink);
-      margin-bottom: 18px;
-    }
-    .heritage-head {
-      font-family: var(--f-head);
-      font-weight: 400;
-      font-size: clamp(28px, 3.9vw, 54px);
-      line-height: 1.02;
-      letter-spacing: -0.005em;
-      color: var(--ink);
-      text-shadow: 3px 3px 0 var(--cap);
+      background-image: radial-gradient(circle at 1px 1px, rgba(20,17,15,0.16) 1px, transparent 1.4px);
+      background-size: 6px 6px;
+      border: 3px solid var(--ink);
+      padding: 13px 28px 10px;
+      box-shadow: 7px 7px 0 var(--ink);
+      transform: rotate(-1.2deg);
+      max-width: 100%;
     }
 
     .heritage-strip-wrap {
       position: relative;
-      margin-top: calc(28px * var(--d-pad));
+      margin-top: calc(30px * var(--d-pad));
     }
     .heritage-strip {
       display: flex;
@@ -2262,9 +2279,7 @@
       padding: 10px 8px 22px;
       scrollbar-width: thin;
       scrollbar-color: var(--ink) var(--paper-3);
-      /* notebook-strip gutter: a dotted rule the panels sit on */
       background:
-        linear-gradient(to right, transparent, transparent),
         repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 16px) 0 calc(100% - 9px) / 100% 2px no-repeat;
     }
     .heritage-strip::-webkit-scrollbar { height: 8px; }
@@ -2446,7 +2461,6 @@
     }
     .shovel-banner::before,
     .shovel-banner::after {
-      /* ribbon tails */
       content: "";
       position: absolute;
       top: 14px;
@@ -2515,20 +2529,29 @@
     .grid-eyebrow { padding: calc(14px * var(--d-pad)) 0 calc(22px * var(--d-pad)); }
     .grid-eyebrow-rule { height: 2px; background: var(--ink); }
 
-    /* ── Tiles: comic covers ────────────────────────────────────── */
+    /* ── Tiles: two-up horizontal comic covers ──────────────────── */
     .tile-grid {
-      gap: calc(44px * var(--d-gap)) calc(34px * var(--d-gap));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(30px * var(--d-gap)) calc(28px * var(--d-gap));
+    }
+    @media (max-width: 820px) {
+      .tile-grid { grid-template-columns: 1fr; }
     }
     .tile-frame {
+      aspect-ratio: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
       background: var(--paper-white);
       border: 3px solid var(--ink);
       box-shadow: 6px 6px 0 var(--ink);
     }
     .tile:hover .tile-frame { box-shadow: 10px 10px 0 var(--ink); }
-    .tile:nth-child(3n+1):hover { transform: translateY(-4px) rotate(-0.6deg); }
-    .tile:nth-child(3n+2):hover { transform: translateY(-4px) rotate(0.5deg); }
+    .tile:nth-child(odd):hover  { transform: translateY(-3px) rotate(-0.4deg); }
+    .tile:nth-child(even):hover { transform: translateY(-3px) rotate(0.4deg); }
 
     .tile-cat-strip {
+      grid-column: 1 / -1;
       border-bottom: 3px solid var(--ink);
       font-size: 10.5px;
       font-weight: 700;
@@ -2547,7 +2570,14 @@
       padding: 5px 12px 3px;
     }
 
-    .tile-image-wrap { border-bottom: 3px solid var(--ink); }
+    .tile-image-wrap {
+      grid-column: 1;
+      grid-row: 2;
+      flex: none;
+      min-height: 100%;
+      border-bottom: none;
+      border-right: 3px solid var(--ink);
+    }
     .tile-image-wrap::after {
       content: "";
       position: absolute;
@@ -2558,9 +2588,10 @@
       mix-blend-mode: multiply;
       opacity: 0.5;
     }
+    .tile-image-wrap image-slot { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
     .tile-image-corner {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border: 2.5px solid var(--ink);
       background: var(--yellow);
       font-size: 13px;
@@ -2568,21 +2599,29 @@
       z-index: 2;
     }
 
-    .tile-body { padding: calc(14px * var(--d-pad)) calc(16px * var(--d-pad)) calc(14px * var(--d-pad)); gap: 8px; }
+    .tile-body {
+      grid-column: 2;
+      grid-row: 2;
+      padding: calc(14px * var(--d-pad)) calc(16px * var(--d-pad)) calc(14px * var(--d-pad));
+      gap: 8px;
+      min-height: 300px;
+    }
     .tile-title {
       font-family: var(--f-head);
       font-weight: 400;
-      font-size: calc(20px * var(--d-text));
-      line-height: 1.08;
+      font-size: calc(19px * var(--d-text));
+      line-height: 1.1;
       letter-spacing: 0;
       color: var(--ink);
+      -webkit-line-clamp: 3;
     }
-    .tile-pitch { font-size: calc(13.5px * var(--d-text)); color: var(--ink-soft); }
+    .tile-pitch { font-size: calc(13px * var(--d-text)); color: var(--ink-soft); -webkit-line-clamp: 2; }
 
     .tile-meta {
       border-top: none;
       padding-top: 4px;
       gap: 6px;
+      margin-top: auto;
     }
     .meta-cell {
       background: var(--cap);
@@ -2590,24 +2629,69 @@
       padding: 6px 7px 5px;
       gap: 1px;
       box-shadow: 2px 2px 0 var(--ink);
+      min-width: 0;
     }
-    .meta-cell-label { font-size: 9px; font-weight: 700; letter-spacing: 0.16em; color: var(--ink-soft); }
+    .meta-cell-label { font-size: 8.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-soft); white-space: nowrap; }
     .meta-cell-value { font-size: 17px; }
 
-    .tile-cta {
-      margin-top: 6px;
-      padding: 8px 10px;
-      border: 2px solid var(--ink);
-      border-top: 2px solid var(--ink);
-      background: var(--ink);
-      color: var(--yellow);
-      opacity: 1;
+    .tile-gov {
+      font-family: var(--f-cap);
+      font-weight: 500;
       font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      transition: background 160ms, color 160ms;
+      line-height: 1.35;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 4px;
     }
-    .tile:hover .tile-cta { background: var(--red); color: var(--paper-white); }
+    .tile-gov strong { color: var(--red); font-weight: 700; }
+
+    .tile-foot {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 6px;
+    }
+    .tile-cta {
+      position: relative;
+      margin: 0;
+      padding: 7px 16px 5px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFE98F 0%, #F2B51D 48%, #D99A12 100%);
+      color: var(--ink);
+      opacity: 1;
+      font-family: var(--f-display);
+      font-size: 19px;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 3px 3px 0 var(--ink), inset 0 0 0 2px #FFF4C8;
+      transform: rotate(-2deg);
+      transition: transform 160ms, background 160ms;
+    }
+    .tile-cta::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1.5px dashed rgba(20,17,15,0.55);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .tile:hover .tile-cta {
+      background: linear-gradient(135deg, #FFF1AE 0%, #F7C948 48%, #E3A615 100%);
+      transform: rotate(0deg) scale(1.05);
+      color: var(--ink);
+    }
+
+    @media (max-width: 560px) {
+      .tile-frame { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+      .tile-image-wrap { grid-column: 1; grid-row: 2; min-height: 0; aspect-ratio: 16 / 10; border-right: none; border-bottom: 3px solid var(--ink); }
+      .tile-body { grid-column: 1; grid-row: 3; min-height: 0; }
+    }
 
     /* ── Modal ──────────────────────────────────────────────────── */
     .modal-backdrop { background: rgba(20, 16, 12, 0.82); }
@@ -2626,6 +2710,7 @@
       font-size: 18px;
     }
     .modal-close:hover { background: var(--yellow); color: var(--ink); }
+    .tile-cat-strip.is-modal .tile-no { padding-right: 60px; }
     .modal-image { border-right: 3px solid var(--ink); }
     .modal-image::after {
       content: "";
@@ -2656,6 +2741,29 @@
     .scoping-eyebrow { color: var(--red); font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; }
     .scoping-price { font-family: var(--f-display); font-size: 46px; letter-spacing: 0.03em; color: var(--ink); }
 
+    .gov-callout {
+      margin-top: 18px;
+      padding: 14px 18px 16px;
+      border: 3px solid var(--ink);
+      border-left: 12px solid var(--blue);
+      background: var(--paper-white);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .gov-eyebrow {
+      font-family: var(--f-cap);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .gov-row { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+    .gov-pct { font-family: var(--f-display); font-size: 44px; line-height: 1; letter-spacing: 0.02em; color: var(--blue); }
+    .gov-pct small { display: block; font-family: var(--f-cap); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); margin-top: 4px; }
+    .gov-explain { font-family: var(--f-body); font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+    .gov-explain strong { color: var(--ink); font-weight: 700; }
+
     .field input, .field select, .field textarea { border-bottom: 2px solid var(--ink); background: transparent; }
     .field-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; }
     .inquire-submit { border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; background: var(--red); color: var(--paper-white); }
@@ -2666,47 +2774,80 @@
     .inquire-confirmation h3 { font-family: var(--f-head); font-weight: 400; }
     .confirmation-close { border: 2.5px solid var(--ink); font-weight: 700; letter-spacing: 0.16em; font-size: 11px; box-shadow: 3px 3px 0 var(--ink); }
 
-    /* ── Suggest drawer ─────────────────────────────────────────── */
-    .suggest-handle {
-      background: var(--red);
-      color: var(--paper-white);
-      border-left: 3px solid var(--ink);
-      border-top: 3px solid var(--ink);
-      border-bottom: 3px solid var(--ink);
-      box-shadow: -3px 3px 0 var(--ink);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
+    /* ── Suggest a Great Work: now a section at the foot of the page ── */
+    .suggest-drawer {
+      position: static;
+      height: auto;
+      pointer-events: auto;
+      margin-top: calc(76px * var(--d-pad));
     }
-    .suggest-handle .handle-glyph, .suggest-handle em { color: var(--yellow); }
-    .suggest-handle em { font-family: var(--f-display); font-weight: 400; font-size: 17px; letter-spacing: 0.04em; }
-    .suggest-handle:hover { background: var(--yellow); color: var(--ink); }
-    .suggest-handle:hover .handle-glyph, .suggest-handle:hover em { color: var(--ink); }
-    .suggest-panel { background: var(--paper-white); border-left: 3px solid var(--ink); box-shadow: -8px 0 0 var(--ink), -10px 0 28px rgba(20,16,12,0.25); }
-    .suggest-panel-head { background: var(--cap); border-bottom: 3px solid var(--ink); }
+    .suggest-handle { display: none; }
+    .suggest-panel {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--paper-white);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      overflow: visible;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      transition: none;
+    }
+    .suggest-panel-close { display: none; }
+    .suggest-panel-head {
+      background: var(--cap);
+      border-bottom: none;
+      border-right: 3px solid var(--ink);
+      padding: 30px 32px;
+    }
     .suggest-panel-eyebrow { color: var(--red); font-weight: 700; font-size: 11.5px; letter-spacing: 0.22em; }
-    .suggest-panel-title { font-family: var(--f-head); font-weight: 400; }
-    .suggest-panel-close { border: 2.5px solid var(--ink); font-weight: 700; }
+    .suggest-panel-title { font-family: var(--f-head); font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); padding-right: 0; }
+    .suggest-panel-lede { font-size: 15px; }
+    .suggest-panel-body { padding: 26px 32px 30px; overflow: visible; }
+    @media (max-width: 760px) {
+      .suggest-panel { grid-template-columns: 1fr; }
+      .suggest-panel-head { border-right: none; border-bottom: 3px solid var(--ink); padding: 22px 22px 18px; }
+      .suggest-panel-body { padding: 20px 22px 24px; }
+    }
 
     /* ── Footer ─────────────────────────────────────────────────── */
-    .page-foot { margin-top: calc(80px * var(--d-pad)); }
+    .page-foot { margin-top: calc(56px * var(--d-pad)); }
     .foot-rule { border-top: 4px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 2px 0; }
-    .foot-row { padding: 16px 6px 8px; }
+    .foot-row { padding: 16px 6px 8px; align-items: center; }
     .foot-contact, .foot-meta, .admin-link { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; color: var(--ink); }
     .foot-contact { color: var(--red); font-weight: 700; }
     .admin-link { color: var(--muted); }
     .admin-link:hover { color: var(--red); }
 
+    .page-toggle {
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+    .toggle-btn {
+      padding: 7px 16px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      border: 2px solid var(--ink);
+      background: var(--paper-white);
+      margin-right: -2px;
+    }
+    .toggle-btn.is-active { background: var(--ink); color: var(--gold); }
+
     /* ── The Model page ─────────────────────────────────────────── */
     .page-intro { padding-top: calc(36px * var(--d-pad)); margin-bottom: calc(20px * var(--d-pad)); }
     .page-intro-lead {
-      font-family: var(--f-display);
+      font-family: var(--f-poster);
       font-size: clamp(36px, 5vw, 72px);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
       color: var(--gold);
       -webkit-text-stroke: 1.5px var(--ink);
       paint-order: stroke fill;
-      text-shadow: 3px 3px 0 var(--ink), 5px 5px 0 var(--red);
+      text-shadow: 4px 4px 0 var(--ink);
       line-height: 0.95;
       margin-bottom: 14px;
     }
@@ -2740,19 +2881,15 @@
     .admin-btn { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; border: 2px solid var(--ink); }
     .admin-btn.is-primary:hover { background: var(--red); color: var(--paper-white); border-color: var(--ink); }
 
-    /* ── Tweaks palette swatches (hidden host panel) ────────────── */
     .palette-swatch { font-family: var(--f-cap); }
 
-    /* ── Late fixes ─────────────────────────────────────────────── */
-    .masthead-name { font-size: clamp(46px, 11.5vw, 168px); }
-    .tile-cat-strip.is-modal .tile-no { padding-right: 60px; }
-    @media (max-width: 700px) {
-      .masthead-meta { justify-content: center; }
-      .masthead-meta .meta-block { display: none; }
-      .masthead-byline { letter-spacing: 0.16em; font-size: 11px; padding-left: 12px; padding-right: 12px; }
-      .masthead-pin { padding-top: 22px; }
-      .suggest-handle { padding: 12px 8px 12px 7px; font-size: 9px; letter-spacing: 0.18em; }
-      .suggest-handle em { font-size: 13px; }
+    /* Cards must shrink inside narrow columns */
+    .tile, .tile-frame, .tile-body { min-width: 0; }
+    .tile-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 560px) {
+      .meta-cell-label { white-space: normal; font-size: 8px; }
+      .meta-cell-value { font-size: 15px; }
+      .tile-cta { font-size: 16px; padding: 6px 12px 4px 14px; }
     }
   </style>
 </head>
@@ -2834,6 +2971,10 @@ window.GW_PROJECTS = [
     title: "Eradicate Ticks from the United States",
     pitch: "A coordinated continental-scale extirpation of the blacklegged tick.",
     budget: "$80M",
+    privateAsk: "$32M",
+    govShare: 60,
+    govNote:
+      "CDC, NIH and state health departments fund field deployment once the island trial clears. Private money carries the science board, the legal work and the trial itself, which no agency will fund first.",
     timeline: "8 years",
     years: 10,
     scoping: "$750,000",
@@ -2856,6 +2997,10 @@ window.GW_PROJECTS = [
     title: "The American Chestnut Restoration",
     pitch: "Return the lost canopy giant to three million acres of Appalachia.",
     budget: "$30M",
+    privateAsk: "$18M",
+    govShare: 40,
+    govNote:
+      "The Forest Service and state forestry agencies supply land and planting crews on public acreage. The trust pays for nursery stock, private-land plantings and the twenty-year tail of monitoring.",
     timeline: "25 years",
     years: 25,
     scoping: "$400,000",
@@ -2878,6 +3023,10 @@ window.GW_PROJECTS = [
     title: "The Wolf Corridor",
     pitch: "An unbroken eight-hundred-mile wild migration path from Maine to the Smokies.",
     budget: "$45M",
+    privateAsk: "$22M",
+    govShare: 50,
+    govNote:
+      "The Land and Water Conservation Fund and Farm Bill easement programs match private acquisitions roughly dollar for dollar once a corridor plan exists. Private money buys the plan and the first parcels.",
     timeline: "15 years",
     years: 25,
     scoping: "$600,000",
@@ -2900,6 +3049,10 @@ window.GW_PROJECTS = [
     title: "Repopulate the Lightning Bugs",
     pitch: "Restore the vanished summer firefly to the eastern half of the continent.",
     budget: "$22M",
+    privateAsk: "$16M",
+    govShare: 25,
+    govNote:
+      "Municipalities change lighting and mowing ordinances at their own expense, and USGS or Fish & Wildlife may carry the census. The coalition, the habitat trusts and the campaign are private.",
     timeline: "10 years",
     years: 10,
     scoping: "$300,000",
@@ -2922,6 +3075,10 @@ window.GW_PROJECTS = [
     title: "Refill the Great Salt Lake",
     pitch: "Reverse the desiccation of America's largest inland sea before its bed becomes airborne.",
     budget: "$140M",
+    privateAsk: "$49M",
+    govShare: 65,
+    govNote:
+      "Utah has already appropriated public money at the billion-dollar scale and federal drought funds are flowing. The private trust is the fast, flexible buyer of water rights that a legislature cannot be.",
     timeline: "10 years",
     years: 10,
     scoping: "$750,000",
@@ -2944,6 +3101,10 @@ window.GW_PROJECTS = [
     title: "Scale Mycoremediation for Superfund Sites",
     pitch: "Fungi that eat industrial poisons, deployed across the EPA's worst land.",
     budget: "$60M",
+    privateAsk: "$18M",
+    govShare: 70,
+    govNote:
+      "Superfund and responsible parties pay for cleanup once a method is approved. Private money buys the pilots and the regulatory pathway that get it approved.",
     timeline: "10 years",
     years: 10,
     scoping: "$500,000",
@@ -2969,6 +3130,10 @@ window.GW_PROJECTS = [
     title: "Expand Manhattan",
     pitch: "Add 1,760 acres of new land to the south of the Battery.",
     budget: "$1.7B",
+    privateAsk: "$250M",
+    govShare: 85,
+    govNote:
+      "Landfill at this scale is a public-authority project financed by bonds against the land it creates, as Battery Park City was. Private money carries feasibility, design and the campaign to charter the authority.",
     timeline: "Generational",
     years: 25,
     scoping: "$1,500,000",
@@ -2991,6 +3156,10 @@ window.GW_PROJECTS = [
     title: "A National Bullet Train System",
     pitch: "A continent stitched together by steel, at the speed the rest of the world has had for fifty years.",
     budget: "$80B+",
+    privateAsk: "$8B",
+    govShare: 90,
+    govNote:
+      "High-speed rail is federal-compact money and infrastructure bonds. The private trust funds corridor assembly and early engineering, much of it recoverable at financial close.",
     timeline: "25 years",
     years: 25,
     scoping: "$2,000,000",
@@ -3013,6 +3182,10 @@ window.GW_PROJECTS = [
     title: "The Great Northern Forest Arcology",
     pitch: "A single vertical city of 100,000, built from the forest and in service of it.",
     budget: "$12B",
+    privateAsk: "$8.4B",
+    govShare: 30,
+    govNote:
+      "State infrastructure and federal housing programs cover utilities, the transit link and the affordable share. The city itself is financed as a development: debt, equity and pre-sales.",
     timeline: "30 years",
     years: 25,
     scoping: "$1,500,000",
@@ -3035,6 +3208,10 @@ window.GW_PROJECTS = [
     title: "New Walkable Cities",
     pitch: "Found three new American cities built for people on foot from the first street.",
     budget: "$4B (first city)",
+    privateAsk: "$2.4B",
+    govShare: 40,
+    govNote:
+      "Federal transit grants and state transportation money build the rail spine and arterials. Land, blocks and buildings are paid for by land-value uplift and private development.",
     timeline: "20 years",
     years: 25,
     scoping: "$1,000,000",
@@ -3059,6 +3236,10 @@ window.GW_PROJECTS = [
     title: "A National Network of Birth Centers",
     pitch: "Doula- and midwife-led birth centers as the default site of low-risk American birth.",
     budget: "$120M",
+    privateAsk: "$90M",
+    govShare: 25,
+    govNote:
+      "Medicaid and commercial payors fund operations once a center opens, and rural-health grants cover some sites. The build-out, credentialing pipeline and insurance product are private.",
     timeline: "10 years",
     years: 10,
     scoping: "$600,000",
@@ -3082,6 +3263,10 @@ window.GW_PROJECTS = [
     title: "Biohardening Products for Critical Built Environments",
     pitch: "A venture that ships engineered hardware to harden hospitals, transit, and schools against biological threats.",
     budget: "$45M (venture)",
+    privateAsk: "$32M",
+    govShare: 30,
+    govNote:
+      "BARDA and ARPA-H have funded indoor-air and far-UVC work. Expect contract revenue for roughly a third of the product roadmap; the company is otherwise venture-financed.",
     timeline: "5 years",
     years: 5,
     scoping: "$750,000",
@@ -3107,6 +3292,10 @@ window.GW_PROJECTS = [
     title: "Simple Agreement for Future IP Royalties",
     pitch: "A scalable legal instrument that gives patrons a small share of any commercial IP born of their grant.",
     budget: "$1.2M",
+    privateAsk: "$1.2M",
+    govShare: 0,
+    govNote:
+      "No public money. A legal instrument built by the foundations and patrons who will use it.",
     timeline: "2 years",
     years: 2,
     scoping: "$200,000",
@@ -3131,6 +3320,10 @@ window.GW_PROJECTS = [
     title: "Pandemic PPE Stockpiles",
     pitch: "Procure and quietly cache pandemic-grade PPE near every major U.S. metro before we need it again.",
     budget: "$220M",
+    privateAsk: "$200M",
+    govShare: 10,
+    govNote:
+      "Private by design until the day it is needed. States may contribute warehouse space; the federal handoff is a donation, not a sale.",
     timeline: "3 years",
     years: 5,
     scoping: "$400,000",
@@ -3156,6 +3349,10 @@ window.GW_PROJECTS = [
     title: "Install a National Service Program",
     pitch: "A bipartisan civilian-service year for every American high school graduate.",
     budget: "$60M (campaign) + federal implementation",
+    privateAsk: "$60M",
+    govShare: 0,
+    govNote:
+      "The campaign is entirely private. The program itself is federal once enacted and is not counted here.",
     timeline: "5 years to enactment",
     years: 5,
     scoping: "$750,000",
@@ -3178,6 +3375,10 @@ window.GW_PROJECTS = [
     title: "A Special Economic Zone within the United States",
     pitch: "A geographically bounded zone where most ubiquitous regulation does not apply.",
     budget: "$25M (assembly) + state partnership",
+    privateAsk: "$20M",
+    govShare: 20,
+    govNote:
+      "The host state contributes staff time and the land designation. The legal design and the patron coalition are private.",
     timeline: "10 years",
     years: 10,
     scoping: "$600,000",
@@ -5419,110 +5620,14 @@ function accentFor(project) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Enamel-pin PANTHEON logo
+// Wordmark — PANTHEON on a cream enamel plate, black letters, black border
 // ─────────────────────────────────────────────────────────────────────────
 
-function starPoints(cx, cy, outer, inner) {
-  const pts = [];
-  for (let i = 0; i < 10; i++) {
-    const r = i % 2 === 0 ? outer : inner;
-    const a = -Math.PI / 2 + (Math.PI * i) / 5;
-    pts.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`);
-  }
-  return pts.join(" ");
-}
-
-const PIN_SHIELD = "M170,16 L318,54 V150 C318,236 254,292 170,314 C86,292 22,236 22,150 V54 Z";
-const PIN_SHIELD_IN = "M170,32 L304,66 V150 C304,228 246,278 170,298 C94,278 36,228 36,150 V66 Z";
-
-function PinLogo() {
+function Wordmark() {
   return (
-    <svg className="pin-logo" viewBox="0 0 340 330" role="img" aria-label="Pantheon">
-      <defs>
-        <linearGradient id="pinGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFF4C2" />
-          <stop offset="0.32" stopColor="#E9B949" />
-          <stop offset="0.62" stopColor="#B07A14" />
-          <stop offset="1" stopColor="#F3D77A" />
-        </linearGradient>
-        <linearGradient id="pinGoldText" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFF6CF" />
-          <stop offset="0.55" stopColor="#E8B840" />
-          <stop offset="1" stopColor="#A87414" />
-        </linearGradient>
-        <radialGradient id="pinBlue" cx="0.35" cy="0.2" r="0.95">
-          <stop offset="0" stopColor="#3D78DA" />
-          <stop offset="1" stopColor="#163A86" />
-        </radialGradient>
-        <radialGradient id="pinRed" cx="0.4" cy="0.3" r="0.95">
-          <stop offset="0" stopColor="#F2524A" />
-          <stop offset="1" stopColor="#B21C22" />
-        </radialGradient>
-        <radialGradient id="pinCream" cx="0.5" cy="0.2" r="0.9">
-          <stop offset="0" stopColor="#FFF9E8" />
-          <stop offset="1" stopColor="#EBDCBD" />
-        </radialGradient>
-        <linearGradient id="pinGloss" x1="0" y1="0" x2="0.2" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.6" />
-          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-        </linearGradient>
-        <clipPath id="pinClip">
-          <path d={PIN_SHIELD_IN} />
-        </clipPath>
-        <filter id="pinShadow" x="-20%" y="-20%" width="140%" height="150%">
-          <feDropShadow dx="0" dy="7" stdDeviation="5" floodColor="#14110F" floodOpacity="0.38" />
-        </filter>
-      </defs>
-
-      <g filter="url(#pinShadow)">
-        {/* bezel */}
-        <path d={PIN_SHIELD} fill="url(#pinGold)" stroke="#5B3B07" strokeWidth="2.5" />
-        {/* blue enamel ground */}
-        <path d={PIN_SHIELD_IN} fill="url(#pinBlue)" />
-        {/* lower cream field + red band, clipped to the inner shield */}
-        <g clipPath="url(#pinClip)">
-          <rect x="20" y="194" width="300" height="130" fill="url(#pinCream)" />
-          <rect x="20" y="134" width="300" height="60" fill="url(#pinRed)" />
-          {/* cloisonné lines between enamel fields */}
-          <line x1="20" y1="134" x2="320" y2="134" stroke="#D5A638" strokeWidth="3.5" />
-          <line x1="20" y1="194" x2="320" y2="194" stroke="#D5A638" strokeWidth="3.5" />
-        </g>
-        <path d={PIN_SHIELD_IN} fill="none" stroke="#8A5E12" strokeWidth="2.5" />
-
-        {/* three stars in the blue field */}
-        <polygon points={starPoints(116, 92, 12, 5)} fill="#F6E7B4" stroke="#8A5E12" strokeWidth="1" />
-        <polygon points={starPoints(170, 78, 15, 6.2)} fill="#F6E7B4" stroke="#8A5E12" strokeWidth="1" />
-        <polygon points={starPoints(224, 92, 12, 5)} fill="#F6E7B4" stroke="#8A5E12" strokeWidth="1" />
-
-        {/* temple glyph in the cream field */}
-        <g fill="url(#pinGold)" stroke="#6E4A0C" strokeWidth="1.2">
-          <polygon points="134,232 206,232 170,212" />
-          <rect x="138" y="233" width="64" height="6" />
-          <rect x="143" y="240" width="7" height="26" />
-          <rect x="158" y="240" width="7" height="26" />
-          <rect x="175" y="240" width="7" height="26" />
-          <rect x="190" y="240" width="7" height="26" />
-          <rect x="136" y="266" width="68" height="6" />
-          <rect x="131" y="272" width="78" height="5" />
-        </g>
-
-        {/* wordmark on the red band */}
-        <text
-          x="170"
-          y="178"
-          textAnchor="middle"
-          className="pin-text"
-          fill="url(#pinGoldText)"
-          stroke="#4A2E05"
-          strokeWidth="1.1"
-          textLength="214"
-          lengthAdjust="spacingAndGlyphs"
-        >PANTHEON</text>
-
-        {/* enamel gloss */}
-        <path d="M54,58 C108,30 232,30 286,58 C252,78 184,94 126,98 C92,100 64,88 54,58 Z" fill="url(#pinGloss)" />
-      </g>
-    </svg>
+    <div className="wordmark" role="img" aria-label="Pantheon">
+      <span className="wordmark-text">PANTHEON</span>
+    </div>
   );
 }
 
@@ -5554,19 +5659,18 @@ function Burst({ lines }) {
 // Masthead
 // ─────────────────────────────────────────────────────────────────────────
 
-function Masthead({ activePage, setActivePage, count }) {
+function Masthead({ count }) {
   return (
     <header className="masthead">
       <div className="masthead-rule"></div>
 
       <div className="masthead-meta">
         <span className="meta-block">Vol. I · No. 1 · New York · 2026</span>
-        <PageToggle activePage={activePage} setActivePage={setActivePage} />
         <span className="meta-block meta-price">Still 10¢</span>
       </div>
 
       <div className="masthead-pin">
-        <PinLogo />
+        <Wordmark />
       </div>
 
       <div className="masthead-title">
@@ -5578,7 +5682,9 @@ function Masthead({ activePage, setActivePage, count }) {
           <Burst lines={[String(count), "Great Works", "Inside!"]} />
         </div>
       </div>
-      <div className="masthead-byline">— Daniel Burnham, architect of Chicago, 1910</div>
+      <div className="masthead-stamp-row">
+        <span className="masthead-stamp">What are you working on?</span>
+      </div>
 
       <div className="masthead-rule"></div>
     </header>
@@ -5603,8 +5709,7 @@ function HeritageStrip() {
   return (
     <section className="heritage" aria-label="A heritage of great works">
       <div className="heritage-head-wrap">
-        <div className="heritage-eyebrow">The record so far</div>
-        <h2 className="heritage-head">Great works are an American tradition.</h2>
+        <h2 className="heritage-sticker">Great works are an American tradition.</h2>
       </div>
 
       <div className="heritage-strip-wrap">
@@ -5804,18 +5909,25 @@ function Tile({ project, onOpen }) {
               <div className="meta-cell-value">{project.scoping}</div>
             </div>
             <div className="meta-cell">
-              <div className="meta-cell-label">Full Funding</div>
-              <div className="meta-cell-value">{project.budget}</div>
+              <div className="meta-cell-label">Private Funding</div>
+              <div className="meta-cell-value">{project.privateAsk || project.budget}</div>
             </div>
             <div className="meta-cell">
               <div className="meta-cell-label">Horizon</div>
               <div className="meta-cell-value">{project.timeline}</div>
             </div>
           </div>
+          {project.govShare != null && (
+            <div className="tile-gov">
+              Assumes <strong>{project.govShare}% public money</strong> on a {project.budget} programme.
+            </div>
+          )}
 
-          <div className="tile-cta">
-            <span>Inquire about funding this work</span>
-            <span className="cta-arrow">→</span>
+          <div className="tile-foot">
+            <div className="tile-cta">
+              <span>Fund this work</span>
+              <span className="cta-arrow">→</span>
+            </div>
           </div>
         </div>
       </div>
@@ -5895,7 +6007,11 @@ function Modal({ project, onClose }) {
                 <div className="stat-value">{project.scoping}</div>
               </div>
               <div className="modal-stat">
-                <div className="stat-label">Full Funding</div>
+                <div className="stat-label">Private Funding Required</div>
+                <div className="stat-value">{project.privateAsk || project.budget}</div>
+              </div>
+              <div className="modal-stat">
+                <div className="stat-label">Total Programme</div>
                 <div className="stat-value">{project.budget}</div>
               </div>
               <div className="modal-stat">
@@ -5943,6 +6059,22 @@ function Modal({ project, onClose }) {
                     </div>
                   </div>
                 </div>
+
+                {project.govNote && (
+                  <div className="gov-callout">
+                    <div className="gov-eyebrow">▶ Public money · our assumption</div>
+                    <div className="gov-row">
+                      <div className="gov-pct">
+                        {project.govShare}%
+                        <small>Public</small>
+                      </div>
+                      <div className="gov-explain">
+                        <strong>{project.budget} total programme · {project.privateAsk} private.</strong>{" "}
+                        {project.govNote}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
@@ -5975,7 +6107,7 @@ function Modal({ project, onClose }) {
                       <span className="field-label">Interest</span>
                       <select required defaultValue="scoping">
                         <option value="scoping">First check ({project.scoping})</option>
-                        <option value="full">Full programme commitment ({project.budget})</option>
+                        <option value="full">Private funding commitment ({project.privateAsk || project.budget})</option>
                         <option value="consortium">Join a patron consortium</option>
                         <option value="conversation">Schedule an exploratory conversation</option>
                       </select>
@@ -6059,7 +6191,7 @@ function SuggestDrawer() {
         <em>great work</em>
       </button>
 
-      <div className="suggest-panel" role="dialog" aria-hidden={!open}>
+      <div className="suggest-panel" role="region">
         <div className="suggest-panel-head">
           <div className="suggest-panel-eyebrow">✦ Suggest a Great Work</div>
           <h3 className="suggest-panel-title">
@@ -6201,13 +6333,13 @@ function PageToggle({ activePage, setActivePage }) {
     <div className="page-toggle">
       <button
         className={clsx("toggle-btn", activePage === "catalogue" && "is-active")}
-        onClick={() => setActivePage("catalogue")}
+        onClick={() => { setActivePage("catalogue"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
       >
         The Catalogue
       </button>
       <button
         className={clsx("toggle-btn", activePage === "plan" && "is-active")}
-        onClick={() => setActivePage("plan")}
+        onClick={() => { setActivePage("plan"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
       >
         The Model
       </button>
@@ -6352,7 +6484,7 @@ function App() {
   return (
     <div className="app">
       <div className="page-frame">
-        <Masthead activePage={activePage} setActivePage={setActivePage} count={projects.length} />
+        <Masthead count={projects.length} />
 
         <PartnersStrip partners={partners} />
 
@@ -6381,10 +6513,13 @@ function App() {
           />
         )}
 
+        <SuggestDrawer />
+
         <footer className="page-foot">
           <div className="foot-rule"></div>
           <div className="foot-row">
             <span className="foot-meta">COPYRIGHT 2026</span>
+            <PageToggle activePage={activePage} setActivePage={setActivePage} />
             <span className="foot-contact">patrons@pantheon.global</span>
             <button className="admin-link" onClick={() => setAdminOpen(true)}>
               Edit the Pantheon
@@ -6406,8 +6541,6 @@ function App() {
           onClose={() => setAdminOpen(false)}
         />
       )}
-
-      <SuggestDrawer />
 
       <TweakBar />
     </div>
