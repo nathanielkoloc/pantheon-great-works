@@ -6,7 +6,7 @@
   <title>Pantheon — Make No Small Plans</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Archivo+Black&family=Bebas+Neue&family=Zilla+Slab:wght@300;400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Playfair+Display:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Luckiest+Guy&family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Archivo+Black&family=Bebas+Neue&family=Zilla+Slab:wght@300;400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Playfair+Display:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     /* ─────────────────────────────────────────────────────────────────
        Palette — switched via [data-palette] on <html>
@@ -2124,7 +2124,9 @@
       line-height: 1;
       letter-spacing: 0.26em;
       padding-left: 0.26em; /* optical centre with the tracking */
-      color: #D0202A;                 /* process red */
+      color: #B5141D;                 /* deep process red */
+      -webkit-text-stroke: 1.2px var(--ink);  /* black keyline keeps red and blue from vibrating */
+      paint-order: stroke fill;
       text-transform: uppercase;
     }
 
@@ -2146,11 +2148,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-family: var(--f-display);
+      font-family: "Luckiest Guy", var(--f-display);
       font-weight: 400;
-      font-size: clamp(64px, 12.5vw, 192px);
-      line-height: 0.86;
-      letter-spacing: 0.03em;
+      font-size: clamp(54px, 10.6vw, 164px);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--ink);
       -webkit-text-stroke: 0;
