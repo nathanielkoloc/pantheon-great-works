@@ -2112,33 +2112,20 @@
     .wordmark {
       position: relative;
       display: inline-block;
-      background: linear-gradient(180deg, #FFFCF1 0%, #F7EDD3 100%);
-      border: 4px solid var(--ink);
-      padding: 11px 30px 8px 32px;
-      box-shadow:
-        inset 0 0 0 3px var(--paper-white),
-        inset 0 0 0 4.5px var(--ink),
-        6px 6px 0 var(--ink);
-    }
-    .wordmark::after {
-      /* enamel gloss */
-      content: "";
-      position: absolute;
-      left: 8px;
-      right: 8px;
-      top: 7px;
-      height: 38%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0));
-      pointer-events: none;
+      background: var(--paper-white);
+      border: 6px solid var(--ink);
+      padding: 14px 34px 12px 38px;
+      box-shadow: 7px 7px 0 var(--ink);
     }
     .wordmark-text {
       display: block;
-      font-family: var(--f-head);
-      font-size: clamp(28px, 4vw, 54px);
+      font-family: "Archivo Black", var(--f-poster), sans-serif;
+      font-size: clamp(24px, 3.3vw, 46px);
       line-height: 1;
-      letter-spacing: 0.16em;
-      padding-left: 0.16em; /* optical centre with the tracking */
+      letter-spacing: 0.26em;
+      padding-left: 0.26em; /* optical centre with the tracking */
       color: var(--ink);
+      text-transform: uppercase;
     }
 
     .masthead-title {
@@ -2146,11 +2133,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0;
-      padding: calc(10px * var(--d-pad)) 0 0;
+      margin: calc(26px * var(--d-pad)) 0 0;
+      padding: 0.12em 24px 0.1em;
+      background: var(--ink);
+      border-bottom: 12px solid var(--red);
     }
 
-    /* The declaration */
     .masthead-name {
       position: relative;
       display: flex;
@@ -2158,65 +2146,27 @@
       align-items: center;
       font-family: var(--f-poster);
       font-weight: 400;
-      font-size: clamp(60px, 13.5vw, 200px);
+      font-size: clamp(60px, 13.8vw, 214px);
       line-height: 0.84;
-      letter-spacing: 0.012em;
+      letter-spacing: 0.005em;
       text-transform: uppercase;
       color: var(--gold);
-      -webkit-text-stroke: 3px var(--ink);
-      paint-order: stroke fill;
-      text-shadow: 7px 7px 0 var(--ink);
+      -webkit-text-stroke: 0;
+      text-shadow: none;
       transform: none;
-      padding: 0.04em 0.06em 0.1em;
+      padding: 0.08em 0 0.06em;
     }
     .masthead-line { display: block; white-space: nowrap; }
-    @media (max-width: 700px) {
-      .masthead-name {
-        -webkit-text-stroke: 2px var(--ink);
-        text-shadow: 4px 4px 0 var(--ink);
-      }
-    }
 
-    /* red rule under the declaration, like a poster underscore */
-    .masthead-title::after {
-      content: "";
-      display: block;
-      width: min(520px, 70%);
-      height: 10px;
-      background: var(--red);
-      border: 3px solid var(--ink);
-      margin-top: calc(18px * var(--d-pad));
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-
-    .masthead-stamp-row {
-      text-align: center;
-      padding: calc(22px * var(--d-pad)) 0 calc(26px * var(--d-pad));
-    }
-    .masthead-stamp {
-      display: inline-block;
-      font-family: var(--f-cap);
-      font-weight: 700;
-      font-size: clamp(13px, 1.4vw, 19px);
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--red);
-      border: 3px solid var(--red);
-      padding: 7px 18px 5px 22px;
-      transform: rotate(-2deg);
-      box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3.5px var(--red);
-      mix-blend-mode: multiply;
-      opacity: 0.92;
-    }
-
-    .masthead-burst {
+    .shovel-burst {
       position: absolute;
-      right: clamp(-10px, 2vw, 40px);
-      top: -46px;
-      width: clamp(96px, 11vw, 160px);
+      right: -86px;
+      top: -70px;
+      width: clamp(110px, 11vw, 160px);
       transform: rotate(12deg);
-      animation: gw-burst-in 700ms cubic-bezier(0.2, 1.4, 0.3, 1) 200ms both;
+      animation: gw-burst-in 700ms cubic-bezier(0.2, 1.4, 0.3, 1) 300ms both;
       pointer-events: none;
+      z-index: 2;
     }
     @keyframes gw-burst-in {
       from { transform: rotate(40deg) scale(0); opacity: 0; }
@@ -2234,10 +2184,10 @@
     }
     .burst-text tspan:first-child { font-size: 40px; }
     @media (max-width: 900px) {
-      .masthead-burst { top: -34px; right: -4px; }
+      .shovel-burst { right: -30px; top: -44px; width: 96px; }
     }
     @media (max-width: 560px) {
-      .masthead-burst { display: none; }
+      .shovel-burst { display: none; }
     }
 
     /* ── Heritage strip ─────────────────────────────────────────── */
@@ -2498,7 +2448,9 @@
     }
 
     /* ── Filter bar ─────────────────────────────────────────────── */
-    .filter-bar {
+    .filter-bar { display: none; }
+    .grid-eyebrow { margin-top: calc(34px * var(--d-pad)); }
+    .filter-bar-unused {
       border-top: 3px solid var(--ink);
       margin-top: calc(34px * var(--d-pad));
       padding-top: calc(22px * var(--d-pad));
@@ -2882,7 +2834,6 @@
     .admin-btn.is-primary:hover { background: var(--red); color: var(--paper-white); border-color: var(--ink); }
 
     .palette-swatch { font-family: var(--f-cap); }
-
     /* Cards must shrink inside narrow columns */
     .tile, .tile-frame, .tile-body { min-width: 0; }
     .tile-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2891,6 +2842,7 @@
       .meta-cell-value { font-size: 15px; }
       .tile-cta { font-size: 16px; padding: 6px 12px 4px 14px; }
     }
+
   </style>
 </head>
 <body>
@@ -5659,7 +5611,7 @@ function Burst({ lines }) {
 // Masthead
 // ─────────────────────────────────────────────────────────────────────────
 
-function Masthead({ count }) {
+function Masthead() {
   return (
     <header className="masthead">
       <div className="masthead-rule"></div>
@@ -5678,12 +5630,6 @@ function Masthead({ count }) {
           <span className="masthead-line">Make No</span>
           <span className="masthead-line">Small Plans</span>
         </h1>
-        <div className="masthead-burst">
-          <Burst lines={[String(count), "Great Works", "Inside!"]} />
-        </div>
-      </div>
-      <div className="masthead-stamp-row">
-        <span className="masthead-stamp">What are you working on?</span>
       </div>
 
       <div className="masthead-rule"></div>
@@ -5753,10 +5699,13 @@ function HeritageStrip() {
 // Shovel-ready banner above the catalogue
 // ─────────────────────────────────────────────────────────────────────────
 
-function ShovelBanner() {
+function ShovelBanner({ count }) {
   return (
     <div className="shovel">
       <div className="shovel-banner">
+        <div className="shovel-burst">
+          <Burst lines={[String(count), "Great Works", "Inside!"]} />
+        </div>
         <h2 className="shovel-title">
           <span>Shovel-Ready Great Works</span>
           <span>for Daring Patrons</span>
@@ -6484,7 +6433,7 @@ function App() {
   return (
     <div className="app">
       <div className="page-frame">
-        <Masthead count={projects.length} />
+        <Masthead />
 
         <PartnersStrip partners={partners} />
 
@@ -6500,7 +6449,7 @@ function App() {
         )}
 
         {activePage === "catalogue" && <HeritageStrip />}
-        {activePage === "catalogue" && <ShovelBanner />}
+        {activePage === "catalogue" && <ShovelBanner count={projects.length} />}
 
         {activePage === "catalogue" && (
           <CataloguePage
