@@ -2112,7 +2112,7 @@
     .wordmark {
       position: relative;
       display: inline-block;
-      background: var(--paper-white);
+      background: #78C4EC;            /* four-colour sky blue */
       border: 6px solid var(--ink);
       padding: 14px 34px 12px 38px;
       box-shadow: 7px 7px 0 var(--ink);
@@ -2124,19 +2124,21 @@
       line-height: 1;
       letter-spacing: 0.26em;
       padding-left: 0.26em; /* optical centre with the tracking */
-      color: var(--ink);
+      color: #D0202A;                 /* process red */
       text-transform: uppercase;
     }
+
+    .masthead-pin { padding-bottom: calc(22px * var(--d-pad)); }
 
     .masthead-title {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: calc(26px * var(--d-pad)) 0 0;
-      padding: 0.12em 24px 0.1em;
-      background: var(--ink);
-      border-bottom: 12px solid var(--red);
+      margin: calc(18px * var(--d-pad)) 0 0;
+      padding: 0 16px calc(30px * var(--d-pad));
+      background: none;
+      border: none;
     }
 
     .masthead-name {
@@ -2144,17 +2146,17 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-family: var(--f-poster);
+      font-family: var(--f-display);
       font-weight: 400;
-      font-size: clamp(60px, 13.8vw, 214px);
-      line-height: 0.84;
-      letter-spacing: 0.005em;
+      font-size: clamp(64px, 12.5vw, 192px);
+      line-height: 0.86;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--ink);
       -webkit-text-stroke: 0;
       text-shadow: none;
       transform: none;
-      padding: 0.08em 0 0.06em;
+      padding: 0;
     }
     .masthead-line { display: block; white-space: nowrap; }
 
