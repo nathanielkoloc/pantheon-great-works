@@ -2201,8 +2201,6 @@
       padding: 10px 8px 22px;
       scrollbar-width: thin;
       scrollbar-color: var(--ink) var(--paper-3);
-      background:
-        repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 16px) 0 calc(100% - 9px) / 100% 2px no-repeat;
     }
     .heritage-strip::-webkit-scrollbar { height: 8px; }
     .heritage-strip::-webkit-scrollbar-track { background: var(--paper-3); }
@@ -5671,7 +5669,6 @@ function HeritageStrip() {
         </div>
         <button className="heritage-nav is-next" onClick={() => nudge(1)} aria-label="Scroll forward">→</button>
       </div>
-      <div className="heritage-hint">Scroll the strip →</div>
     </section>
   );
 }
