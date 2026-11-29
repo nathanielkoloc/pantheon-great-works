@@ -3108,7 +3108,7 @@ window.GW_PROJECTS = [
   {
     id: "arcology",
     no: "GW—09",
-    categories: ["monumental", "garden"],
+    categories: ["monumental"],
     title: "The Great Northern Forest Arcology",
     pitch: "A single vertical city of 100,000, built from the forest and in service of it.",
     budget: "$12B",
@@ -3134,7 +3134,7 @@ window.GW_PROJECTS = [
   {
     id: "walkable-cities",
     no: "GW—10",
-    categories: ["monumental", "union"],
+    categories: ["monumental"],
     title: "New Walkable Cities",
     pitch: "Found three new American cities built for people on foot from the first street.",
     budget: "$4B (first city)",
@@ -3189,7 +3189,7 @@ window.GW_PROJECTS = [
   {
     id: "biohardening",
     no: "GW—12",
-    categories: ["commissioned", "defense"],
+    categories: ["defense"],
     title: "Biohardening Products for Critical Built Environments",
     pitch: "A venture that ships engineered hardware to harden hospitals, transit, and schools against biological threats.",
     budget: "$45M (venture)",
@@ -3217,7 +3217,7 @@ window.GW_PROJECTS = [
   {
     id: "guardian-ai",
     no: "GW—13",
-    categories: ["commissioned", "defense"],
+    categories: ["defense"],
     title: "Develop Guardian-Class Models",
     pitch: "Continuous, real-time AI monitoring of frontier biological AI deployments.",
     budget: "$30M (venture)",
@@ -5793,7 +5793,8 @@ function CategoryStrip({ project, variant = "tile" }) {
   const ids = categoriesFor(project);
   const cats = ids
     .map((id) => window.GW_CATEGORIES[id])
-    .filter(Boolean);
+    .filter(Boolean)
+    .slice(0, 1); // primary category only
   if (cats.length === 0) return null;
   return (
     <div className={clsx("tile-cat-strip", variant === "modal" && "is-modal")}>
@@ -5809,7 +5810,6 @@ function CategoryStrip({ project, variant = "tile" }) {
           </span>
         ))}
       </div>
-      <span className="tile-no">{project.no}</span>
     </div>
   );
 }
