@@ -2589,17 +2589,15 @@
       align-items: center;
       justify-content: center;
       transform: none;
-      transition: transform 160ms;
+      transition: none;
+      min-height: 52px;
     }
     .tile-cta::before { display: none; }
     .fund-burst {
       position: absolute;
-      left: -12px;
-      right: -12px;
-      top: -12px;
-      bottom: -12px;
-      width: calc(100% + 24px);
-      height: calc(100% + 24px);
+      inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       overflow: visible;
     }
@@ -2613,8 +2611,7 @@
       gap: 5px;
       white-space: nowrap;
     }
-    .tile:hover .tile-cta { transform: scale(1.05); }
-    .tile:hover .fund-burst .fb-face { fill: var(--yellow); }
+    .tile:hover .tile-cta { transform: none; }
 
     @media (max-width: 560px) {
       .tile-frame { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
@@ -5934,8 +5931,7 @@ function Modal({ project, onClose }) {
               style={{ width: "100%", height: "100%", display: "block" }}
             ></image-slot>
             <div className="modal-image-caption">
-              <span className="caption-mark">FIG. {(project.no || "").replace("GW—", "")}</span>
-              <span className="caption-text">{project.title} — illustration to be commissioned.</span>
+              <span className="caption-text">{project.title}</span>
             </div>
           </div>
 
