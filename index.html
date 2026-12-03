@@ -2828,10 +2828,32 @@
       .tile-cta { width: 176px; font-size: 16px; min-height: 56px; }
     }
 
+    .bot-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .inquire-error { margin-top: 12px; font-family: var(--f-cap); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+    .inquire-submit[disabled] { opacity: 0.6; cursor: wait; }
   </style>
 </head>
 <body>
   <div id="root"></div>
+
+  <!-- Static form definitions for Netlify Forms detection. The visible forms are
+       rendered by React and post to these names. -->
+  <form name="suggestion" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" />
+    <input type="text" name="title" />
+    <input type="email" name="email" />
+    <textarea name="idea"></textarea>
+    <input type="text" name="bot-field" />
+  </form>
+  <form name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="work" />
+    <input type="text" name="name" />
+    <input type="email" name="email" />
+    <input type="text" name="affiliation" />
+    <input type="text" name="interest" />
+    <textarea name="message"></textarea>
+    <input type="text" name="bot-field" />
+  </form>
 
   <!-- Project data (inlined) -->
   <script>
@@ -5895,6 +5917,8 @@ function Modal({ project, onClose }) {
   const [tab, setTab] = useState("brief"); // brief | direction | inquire
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
   const scrollRef = useRef(null);
   useEscape(onClose);
 
@@ -5919,7 +5943,13 @@ function Modal({ project, onClose }) {
 
   function submit(e) {
     e.preventDefault();
-    setSubmitted(true);
+    const body = new URLSearchParams(new FormData(e.target)).toString();
+    setSending(true);
+    setSendError(false);
+    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); setSubmitted(true); })
+      .catch(() => setSendError(true))
+      .finally(() => setSending(false));
   }
 
   return (
@@ -6032,7 +6062,10 @@ function Modal({ project, onClose }) {
             {tab === "inquire" && (
               <div className="modal-tab-panel">
                 {!submitted ? (
-                  <form className="inquire-form" onSubmit={submit}>
+                  <form className="inquire-form" name="inquiry" method="POST" onSubmit={submit}>
+                    <input type="hidden" name="form-name" value="inquiry" />
+                    <input type="hidden" name="work" value={project.title} />
+                    <p className="bot-field"><label>Leave this empty <input name="bot-field" /></label></p>
                     <p className="inquire-lede">
                       An inquiry is not a commitment. It begins a private conversation
                       with a partner of the Studio. We respond within five working days.
@@ -6040,23 +6073,23 @@ function Modal({ project, onClose }) {
 
                     <label className="field">
                       <span className="field-label">Your name</span>
-                      <input required type="text" placeholder="" />
+                      <input required type="text" name="name" placeholder="" />
                     </label>
 
                     <div className="field-row">
                       <label className="field">
                         <span className="field-label">Email</span>
-                        <input required type="email" placeholder="" />
+                        <input required type="email" name="email" placeholder="" />
                       </label>
                       <label className="field">
                         <span className="field-label">Affiliation</span>
-                        <input type="text" placeholder="Family office, foundation, individual…" />
+                        <input type="text" name="affiliation" placeholder="Family office, foundation, individual…" />
                       </label>
                     </div>
 
                     <label className="field">
                       <span className="field-label">Interest</span>
-                      <select required defaultValue="scoping">
+                      <select required name="interest" defaultValue="scoping">
                         <option value="scoping">First check ({project.scoping})</option>
                         <option value="full">Private funding commitment ({project.privateAsk || project.budget})</option>
                         <option value="consortium">Join a patron consortium</option>
@@ -6066,17 +6099,20 @@ function Modal({ project, onClose }) {
 
                     <label className="field">
                       <span className="field-label">A few sentences (optional)</span>
-                      <textarea rows="4" placeholder={`Why this Great Work, and not another.`}></textarea>
+                      <textarea rows="4" name="message" placeholder={`Why this Great Work, and not another.`}></textarea>
                     </label>
 
                     <div className="inquire-actions">
-                      <button type="submit" className="inquire-submit">
-                        Inquire about <em>{project.title}</em> <span>→</span>
+                      <button type="submit" className="inquire-submit" disabled={sending}>
+                        {sending ? "Sending…" : <>Inquire about <em>{project.title}</em> <span>→</span></>}
                       </button>
                       <div className="inquire-fineprint">
                         Confidential. Held by the Studio. Never shared.
                       </div>
                     </div>
+                    {sendError && (
+                      <div className="inquire-error">Something went wrong. Please email patrons@pantheon.global directly.</div>
+                    )}
                   </form>
                 ) : (
                   <div className="inquire-confirmation">
@@ -6108,6 +6144,8 @@ function Modal({ project, onClose }) {
 function SuggestDrawer() {
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -6118,7 +6156,13 @@ function SuggestDrawer() {
 
   function submit(e) {
     e.preventDefault();
-    setSubmitted(true);
+    const body = new URLSearchParams(new FormData(e.target)).toString();
+    setSending(true);
+    setSendError(false);
+    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); setSubmitted(true); })
+      .catch(() => setSendError(true))
+      .finally(() => setSending(false));
   }
 
   function reset() {
@@ -6161,35 +6205,41 @@ function SuggestDrawer() {
 
         <div className="suggest-panel-body">
           {!submitted ? (
-            <form onSubmit={submit}>
+            <form name="suggestion" method="POST" onSubmit={submit}>
+              <input type="hidden" name="form-name" value="suggestion" />
+              <p className="bot-field"><label>Leave this empty <input name="bot-field" /></label></p>
               <label className="field">
                 <span className="field-label">Your name</span>
-                <input required type="text" />
+                <input required type="text" name="name" />
               </label>
               <label className="field">
                 <span className="field-label">Title</span>
-                <input required type="text" placeholder="What you do" />
+                <input required type="text" name="title" placeholder="What you do" />
               </label>
               <label className="field">
                 <span className="field-label">Email</span>
-                <input required type="email" />
+                <input required type="email" name="email" />
               </label>
               <label className="field">
                 <span className="field-label">The idea</span>
                 <textarea
                   required
+                  name="idea"
                   rows="5"
                   placeholder="A one-paragraph sketch of the great work you think the world needs."
                 />
               </label>
               <div className="inquire-actions">
-                <button type="submit" className="inquire-submit">
-                  Send <em>suggestion</em> <span>→</span>
+                <button type="submit" className="inquire-submit" disabled={sending}>
+                  {sending ? "Sending…" : <>Send <em>suggestion</em> <span>→</span></>}
                 </button>
                 <div className="inquire-fineprint">
                   Confidential. Held by the Studio.
                 </div>
               </div>
+              {sendError && (
+                <div className="inquire-error">Something went wrong. Please email patrons@pantheon.global directly.</div>
+              )}
             </form>
           ) : (
             <div className="inquire-confirmation">
