@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="2" cy="2" r="0.9" fill="#1E4FA3" opacity="0.28"/>
+    </pattern>
+    <clipPath id="disc"><circle cx="31" cy="31" r="26"/></clipPath>
+  </defs>
+  <!-- offset ink shadow, comic style -->
+  <circle cx="34" cy="34" r="27.5" fill="#14110F"/>
+  <!-- sky blue disc with ink outline and halftone -->
+  <circle cx="31" cy="31" r="26" fill="#78C4EC"/>
+  <g clip-path="url(#disc)">
+    <rect x="0" y="0" width="64" height="64" fill="url(#dots)"/>
+    <ellipse cx="22" cy="19" rx="11" ry="7" fill="#FFF8E4" opacity="0.55"/>
+  </g>
+  <circle cx="31" cy="31" r="26" fill="none" stroke="#14110F" stroke-width="3.5"/>
+  <!-- bolt: ink drop shadow, then yellow bolt with ink outline -->
+  <path d="M37 8 L18 36 L30 36 L25 56 L46 26 L34 26 Z" transform="translate(2.2 2.2)" fill="#14110F"/>
+  <path d="M37 8 L18 36 L30 36 L25 56 L46 26 L34 26 Z" fill="#F2B51D" stroke="#14110F" stroke-width="3" stroke-linejoin="round"/>
+  <!-- glint -->
+  <path d="M35 13 L26 27" stroke="#FFF8E4" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+</svg>
